@@ -546,11 +546,14 @@ func newStratumRecords(t *testing.T) (*recordStore, *fakeStratum) {
 // it: a service of the tenant whose namespace is namespace and whose tid claim
 // is tid. The client reads its own tenant from it to stamp and check every
 // route field (tacplus-dev/tacplus#284); the target verifies it, so here it is
-// encoded but not signed.
+// encoded but not signed. It expires, as every issued token does: since 2.7 the
+// client carries each stream on a leg that ends at its token's exp (tacplus#322),
+// so a token with none ends every watch before it opens.
 func ownToken(t *testing.T, namespace, tid string) string {
 	t.Helper()
 	tok := wrapperToken.NewImmutableToken(nil).SetAlg("none").SetIssuer("kernel").
-		SetSubType("service").SetSubject("blobstore").SetNamespace(namespace).SetTid(tid)
+		SetSubType("service").SetSubject("blobstore").SetNamespace(namespace).SetTid(tid).
+		SetExpiration(time.Now().Add(time.Hour).Unix())
 	part := func(claims map[string]string) string {
 		raw, err := json.Marshal(claims)
 		if err != nil {
