@@ -9,6 +9,7 @@ Ported from schematic 2026-10-23. Unreleased; tacplus floor 2.4 (declared in tac
 ## Next
 - Peers in Config, not env (uni-config, operator#17) (#10) (Jody, 2026-11-01)
 - Tenant-owned blobstore: one instance per tenant with its own disks and Stratum; no /system dependency; supersedes #8 (#9) (Jody, 2026-11-01)
+- Inherited (looper#264): Retire GitHub Actions here: planning-files.yml goes to the build pipeline (looper#18) (#35), the other half of tacplus-dev/looper#18, which is approved; its approval came with it (looper#342). The looper, 2026-12-02.
 
 ## Later
 - Declare the tacplus floor 2.4 (#1), blocked by tacplus-dev/tacplus#188
