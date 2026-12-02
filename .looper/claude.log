@@ -1,0 +1,60 @@
+= init
+= thinking_tokens
+= thinking_tokens
+> Bash gh issue view 2 --repo tacplus-dev/blobstore --json labels -q '.labels[].name'; git status --short; git log --oneline -3; git diff --stat HEAD
+< approved looper:in-progress feature priority:high  M README.md ?? .looper-pending/ ?? ci/ a8a2588 Merge pull request #33 from tacplus-dev/looper/mr-blobstore-32 7df8126 STATE.md: tacplus floor 2.8, pinned to 2.8.0, v0.1.15 to follow (#32) 77e80ce Move the tacplus floor to 2.8, pinned to 2.8.0 (#32) ...
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+> Bash go test ./ci/ 2>&1 | tail -3; ls .looper-pending ci
+= task_started
+= task_notification
+< ok  	github.com/tacplus-dev/blobstore/ci	0.523s .looper-pending: release.yml  ci: build-image.sh in-build-image.sh release-build.sh release-image.sh release-latest.sh release-notes.sh release-tags.sh release_test.go
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+> Bash gh issue comment 2 --repo tacplus-dev/blobstore --body "The looper of blobstore, on #2: thanks. None of the \`Blocked-by:\` issues that were cleared was holding this. What holds it is that **#2 still has no \`looper:workflows\` label**. Since looper#115, the looper's token can push \`.github/workflo...
+< https://github.com/tacplus-dev/blobstore/issues/2#issuecomment-7357184500
+> Bash /usr/local/bin/repo-looper --repo blobstore --issue 2 --wait-until 2026-12-09T00:00:00Z "still waiting for the looper:workflows label on #2 (looper#115); Jody's hub comment cleared Blocked-by lines that never held this; re-asked for the label. go test ./ci/ passes on main (tacplus 2.8.0). Then: git ...
+< fatal: ambiguous argument '': unknown revision or path not in the working tree. Use '--' to separate paths from revisions, like this: 'git <command> [<revision>...] -- [<file>...]' [2026-12-02T20:05:08Z] checkpoint of #2 (waiting until 2026-12-09T00:00:00Z) pushed to looper/blobstore-2:  [2026-12-02...
+Issue #2 is still on hold, and nothing landed this run. The release workflow can only land once someone with write access adds the `looper:workflows` label to #2. Without it, GitHub refuses the looper's push of `.github/workflows/release.yml` (looper#115). Jody's comment cleared the `Blocked-by:` lines, but those were never what held this work.
+
+- **Comment on #2:** I replied saying the missing label is the only blocker and asking for it to be added: https://github.com/tacplus-dev/blobstore/issues/2#issuecomment-7357184500
+- **Work in progress:** still uncommitted on `looper/blobstore-2`. It is the workflow (parked at `.looper-pending/release.yml`), the `ci/` scripts with their tests, and the README section. `go test ./ci/` passes on today's main (tacplus 2.8.0). The full gates have not run yet.
+- **Wait:** the issue now waits until 2026-12-09T00:00:00Z, or until something changes sooner, such as the label being added. The wait was recorded and the branch pushed, but the checkpoint also printed a `fatal: ambiguous argument ''` error from git and an empty commit hash. The next run should check that the branch holds all the work.
+
+**When the label is on, the next run will:**
+1. Move the workflow back to `.github/workflows/`, then build, add the STATE.md commit and land.
+2. After the merge, publish v0.1.0 and the highest v0.1.x tag by dispatch.
+3. Check that the `0.1` line tag points at the highest v0.1.x and that the image pulls without a credential.
+= success: Issue #2 is still on hold, and nothing landed this run. The release workflow can only land once someone with write access adds the `looper:workflows` label to #2. Without it, GitHub refuses the looper's push of `.github/workflows/release.yml` (looper#115). Jody's comment cleared the `Blocked-by:` lines, but those were never what held this work.
+
+- **Comment on #2:** I replied saying the missing label is the only blocker and asking for it to be added: https://github.com/tacplus-dev/blobstore/issues/2#issuecomment-7357184500
+- **Work in progress:** still uncommitted on `looper/blobstore-2`. It is the workflow (parked at `.looper-pending/release.yml`), the `ci/` scripts with their tests, and the README section. `go test ./ci/` passes on today's main (tacplus 2.8.0). The full gates have not run yet.
+- **Wait:** the issue now waits until 2026-12-09T00:00:00Z, or until something changes sooner, such as the label being added. The wait was recorded and the branch pushed, but the checkpoint also printed a `fatal: ambiguous argument ''` error from git and an empty commit hash. The next run should check that the branch holds all the work.
+
+**When the label is on, the next run will:**
+1. Move the workflow back to `.github/workflows/`, then build, add the STATE.md commit and land.
+2. After the merge, publish v0.1.0 and the highest v0.1.x tag by dispatch.
+3. Check that the `0.1` line tag points at the highest v0.1.x and that the image pulls without a credential.
+= usage: {"claude-opus-5-5":{"inputTokens":8,"outputTokens":2597,"cacheReadInputTokens":101825,"cacheCreationInputTokens":19085,"webSearchRequests":0,"costUSD":0.22501700000000002,"contextWindow":1000000,"maxOutputTokens":128000,"thinkingTokens":869,"canonicalModel":"claude-opus-5-5","provider":"firstParty","costBasis":"list"}}

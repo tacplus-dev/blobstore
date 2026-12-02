@@ -65,3 +65,38 @@ go test ./...
 two real Services on two temp directories with a real peer listener between them,
 and stub only stratum. The cross-tenant tests (`tenant_owned_test.go`) stand up two
 tenants' instances that way, each with its own disks and its own stub Stratum.
+
+## Releasing
+
+Releases are `vMAJOR.MINOR.PATCH` tags on main (on `release/MAJOR.MINOR` for a patch to an
+older line); fleets pin the line, `MAJOR.MINOR` (tacplus-dev/tacplus#180). On `0.x` a minor
+may break, a patch never does. A fix ships as a patch, a feature as a minor.
+
+To cut one, tag the green commit and push the tag:
+
+```
+git tag -a v0.1.15 -m v0.1.15 <commit>
+git push origin v0.1.15
+```
+
+The tag runs `.github/workflows/release.yml`: `just gates` on the tag in the build image its
+`tacplus.lock` pins, the static binary for each platform (arm64; amd64 when `PLATFORMS` in
+the workflow names it), then `ghcr.io/tacplus-dev/blobstore:<X.Y.Z>`, labelled with the
+version and the commit, and the line tag `<X.Y>` only when this is the line's highest release
+(it never moves back, and a patch to an older line never moves a newer one). Last, the GitHub
+release, with the binaries, their `SHA256SUMS` and the commits since the previous release; an
+older line's release is never marked Latest. The package is public: pulls need no credential.
+
+A tag made before the workflow (v0.1.0 to v0.1.14), or one whose run failed, is published
+from its own tree by running the workflow by hand (Actions, release, `tag` and `publish`), or
+by the repository dispatch a looper's token can send:
+
+```
+gh api repos/tacplus-dev/blobstore/dispatches -f event_type=release \
+  -F 'client_payload[tag]=v0.1.0' -F 'client_payload[publish]=true'
+```
+
+Without `publish` it is a dry run: it builds the tag (or, for a version not tagged yet, main's
+head as that version) and prints the image tags, the Latest flag and the notes, publishing
+nothing. Never move or delete a tag. The scripts it runs are in `ci/`, tested by
+`ci/release_test.go`.
