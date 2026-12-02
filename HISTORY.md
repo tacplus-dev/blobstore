@@ -33,3 +33,7 @@ Append-only: add entries at the end, never edit or remove one (CI enforces it). 
 - 2026-11-29 looper issue Pinned images behind their lines: relock (tacplus.lock: tacplus 2.6.16 → 2.6.17, and 1 more) (#29)
 - 2026-12-01 looper release v0.1.11 (https://github.com/tacplus-dev/blobstore/releases/tag/v0.1.11)
 - 2026-12-01 looper release v0.1.12 (https://github.com/tacplus-dev/blobstore/releases/tag/v0.1.12)
+- 2026-12-02 looper issue Release image base pinned by digest, not the floating tag (#25)
+- 2026-12-01 looper issue tacplus floor 2.6 is behind the latest released line (2.7): move the floor to 2.7 once build:2.7 is published (#27)
+- 2026-12-02 looper release v0.1.13 (https://github.com/tacplus-dev/blobstore/releases/tag/v0.1.13)
+- 2026-12-02 looper release v0.1.14 (https://github.com/tacplus-dev/blobstore/releases/tag/v0.1.14)
